@@ -3,245 +3,614 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Softgurl | Premium Period Care</title>
+    <script>
+      // Runs before first paint: marks JS available (so reveal animations never
+      // hide content when JS is off) and applies any saved theme, which avoids
+      // a flash of the wrong theme on load.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var saved = localStorage.getItem("softgurl-theme");
+          if (saved === "dark" || saved === "light") {
+            root.setAttribute("data-theme", saved);
+          }
+        } catch (e) {
+          /* private mode / storage blocked — light default is correct */
+        }
+      })();
+    </script>
+
+    <title>Softgurl | Period care, delivered before you need it</title>
     <meta
       name="description"
-      content="Softgurl premium period care packages in Port Harcourt. Baby Girl, Princess, and Queen boxes delivered across South-East and South-South Nigeria."
+      content="Softgurl delivers premium period-care boxes and a monthly plan timed to your cycle. Free delivery in Port Harcourt, plus 10 more states across South-East and South-South Nigeria."
     />
+    <link rel="canonical" href="https://softgurl.ng/" />
+    <meta name="theme-color" content="#FFF7FB" />
+
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+    <link rel="apple-touch-icon" href="assets/icon-180.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Softgurl" />
+    <meta property="og:title" content="Period care, delivered before you need it" />
+    <meta
+      property="og:description"
+      content="Premium period-care boxes and a monthly plan timed to your cycle. Free delivery in Port Harcourt."
+    />
+    <meta property="og:image" content="https://softgurl.ng/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Softgurl" />
+    <meta property="og:url" content="https://softgurl.ng/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Period care, delivered before you need it" />
+    <meta
+      name="twitter:description"
+      content="Premium period-care boxes and a monthly plan timed to your cycle. Free delivery in Port Harcourt."
+    />
+    <meta name="twitter:image" content="https://softgurl.ng/assets/og-cover.jpg" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Sora:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="bg-blur bg-blur-a"></div>
-    <div class="bg-blur bg-blur-b"></div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="site-header">
-      <a href="#top" class="brand" aria-label="Softgurl home">
-        <img src="SOFTGURL_logo.png" alt="Softgurl logo" class="brand-logo" />
+    <div class="scene" aria-hidden="true">
+      <div class="grid-plane" data-parallax="0.10"></div>
+      <div class="orb orb-1" data-parallax="0.30"></div>
+      <div class="orb orb-2" data-parallax="-0.22"></div>
+      <div class="orb orb-3" data-parallax="0.42"></div>
+      <div class="orb orb-4" data-parallax="-0.16"></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <a href="#top" class="brand" aria-label="Softgurl — home">
+        <img
+          src="assets/logo.png"
+          alt="Softgurl"
+          class="brand-logo"
+          width="640"
+          height="253"
+          fetchpriority="high"
+        />
       </a>
-      <nav class="top-nav">
-        <a href="#packages">Packages</a>
-        <a href="#coverage">Coverage</a>
+
+      <nav class="top-nav" id="primary-nav" aria-label="Primary">
+        <a href="#problem">Why Softgurl</a>
+        <a href="#plan">Monthly plan</a>
+        <a href="#packages">Boxes</a>
+        <a href="#coverage">Delivery</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Dark theme"
+      >
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle
+            cx="12"
+            cy="12"
+            r="4.25"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+          />
+          <path
+            d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6M18.7 18.7l-1.6-1.6M6.9 6.9 5.3 5.3"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-box" aria-hidden="true">
+          <span class="nav-bar"></span>
+          <span class="nav-bar"></span>
+          <span class="nav-bar"></span>
+        </span>
+        <span class="sr-only">Menu</span>
+      </button>
+
       <a
         class="header-cta"
         href="https://wa.me/2348109118487"
         target="_blank"
         rel="noopener noreferrer"
-        >Order on WhatsApp</a
       >
+        <span class="cta-long">Order on</span>WhatsApp
+      </a>
     </header>
 
-    <main id="top">
-      <section class="hero reveal">
-        <p class="eyebrow">Period care, styled with comfort</p>
-        <h1>Soft period care packages, delivered with ease.</h1>
+    <main id="main">
+      <span id="top" class="anchor" aria-hidden="true"></span>
+
+      <!-- ── Hero ─────────────────────────────────────────────── -->
+      <section class="hero reveal" aria-labelledby="hero-title">
+        <p class="eyebrow">Period care, handled</p>
+        <h1 id="hero-title">Your period, planned for — before it arrives.</h1>
         <p class="hero-copy">
-          Comfort-first boxes for every cycle from Port Harcourt to South-East
-          and South-South Nigeria.
+          Softgurl turns period care from a monthly errand into a service that
+          shows up before you need it. Premium boxes, delivered across
+          South-East and South-South Nigeria.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#order">Start Order</a>
-          <a class="btn btn-secondary" href="#packages">See Packages</a>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#plan">Start my monthly plan</a>
+          <a class="btn btn-secondary" href="#packages">See the boxes</a>
+        </div>
+        <ul class="trust-row">
+          <li>Free delivery in Port Harcourt</li>
+          <li>11 states covered</li>
+          <li>Pause or skip anytime</li>
+        </ul>
+      </section>
+
+      <!-- ── Problem ──────────────────────────────────────────── -->
+      <section id="problem" class="problem reveal" aria-labelledby="problem-title">
+        <div class="section-head">
+          <h2 id="problem-title">Sound familiar?</h2>
+          <p class="section-lead">
+            Menstrual care is a job you never applied for — and it comes back
+            every single month.
+          </p>
+        </div>
+
+        <div class="problem-grid stagger tilt-scene">
+          <article class="problem-card tilt">
+            <h3>Remember, restock, repeat</h3>
+            <p>
+              You have to work out what you need, when you need it, where to get
+              it, and pay for it. Then do the whole thing again next month.
+            </p>
+          </article>
+
+          <article class="problem-card tilt">
+            <h3>Your period is predictable. Being ready isn't.</h3>
+            <p>
+              An early start, a heavier flow, a work trip, a long day, or simply
+              forgetting to restock — any of them leaves you scrambling at the
+              exact moment you can least afford it.
+            </p>
+          </article>
+
+          <article class="problem-card tilt">
+            <h3>The emergency run costs more than money</h3>
+            <p>
+              When you run out, you buy whatever's closest. You often pay more,
+              you don't get your brand, and you stop whatever you were doing to
+              go and find it.
+            </p>
+          </article>
+
+          <article class="problem-card tilt">
+            <h3>"One-size-fits-all" doesn't fit you</h3>
+            <p>
+              Different cycles, different flows, different preferences, different
+              budgets. Most period shopping still treats every woman as exactly
+              the same customer.
+            </p>
+          </article>
+
+          <article class="problem-card tilt">
+            <h3>A period isn't just a product problem</h3>
+            <p>
+              Cramps, fatigue, low mood, stress. It touches work, school,
+              travel, exercise and sleep. Most solutions stop at the pad.
+            </p>
+          </article>
+
+          <article class="problem-card tilt">
+            <h3>Everything comes from a different place</h3>
+            <p>
+              Pads from one shop, pain relief from another, comfort items
+              somewhere else again. One recurring need, four separate errands.
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="insight">
+          <p>
+            The industry has solved how to <em>make</em> menstrual products. It
+            hasn't solved making sure you have the right ones, at the right
+            time, in the right place.
+          </p>
+          <p class="insight-tag">That's the part we're building.</p>
+        </blockquote>
+      </section>
+
+      <!-- ── The shift ────────────────────────────────────────── -->
+      <section id="shift" class="shift reveal" aria-labelledby="shift-title">
+        <div class="section-head">
+          <h2 id="shift-title">From scrambling to sorted</h2>
+          <p class="section-lead">
+            We're not selling the same products a different way. We're changing
+            when and how they reach you.
+          </p>
+        </div>
+
+        <div class="shift-layout stagger tilt-scene">
+          <article class="flow flow-old tilt">
+            <h3>How it works now</h3>
+            <ol class="flow-steps">
+              <li>Your period approaches</li>
+              <li>You realise supplies are low</li>
+              <li>You go and shop</li>
+              <li>You use them</li>
+              <li>You run out</li>
+              <li>Repeat</li>
+            </ol>
+            <p class="flow-note">Reactive. The work lands on you, every month.</p>
+          </article>
+
+          <article class="flow flow-new tilt">
+            <h3>How it works with Softgurl</h3>
+            <ol class="flow-steps">
+              <li>Track</li>
+              <li>Anticipate</li>
+              <li>Prepare</li>
+              <li>Deliver</li>
+              <li>Use</li>
+              <li>Repeat</li>
+            </ol>
+            <p class="flow-note">Proactive. It's handled before you have to ask.</p>
+          </article>
         </div>
       </section>
 
-      <section id="packages" class="reveal">
+      <!-- ── Monthly plan ─────────────────────────────────────── -->
+      <section id="plan" class="plan reveal" aria-labelledby="plan-title">
         <div class="section-head">
-          <p class="eyebrow">Packages</p>
-          <h2>Choose your comfort level</h2>
+          <p class="eyebrow">
+            Monthly plan <span class="pill-live">Available now</span>
+          </p>
+          <h2 id="plan-title">The Softgurl Plan</h2>
+          <p class="section-lead">
+            Pick your box once. Tell us your usual dates. We deliver ahead of
+            your period, every month, without you having to think about it.
+          </p>
         </div>
 
-        <div class="package-grid">
-          <article class="package-card featured">
+        <div class="plan-grid stagger tilt-scene">
+          <article class="plan-card tilt">
+            <h3>Timed to your cycle</h3>
+            <p>
+              Share your usual dates and we schedule delivery to land before
+              your period starts, not after.
+            </p>
+          </article>
+          <article class="plan-card tilt">
+            <h3>Built around you</h3>
+            <p>
+              Your flow, your preferred pads, your comfort items. Tell us what
+              works and we keep it that way.
+            </p>
+          </article>
+          <article class="plan-card tilt">
+            <h3>One delivery, everything in it</h3>
+            <p>
+              Pads, liners, comfort, skincare and treats arrive together. No
+              more collecting your period from four different shops.
+            </p>
+          </article>
+          <article class="plan-card tilt">
+            <h3>Yours to control</h3>
+            <p>
+              Pause, skip a month, switch box or cancel — just message us on
+              WhatsApp. No forms, no penalty.
+            </p>
+          </article>
+        </div>
+
+        <div class="plan-cta">
+          <a
+            class="btn btn-primary"
+            href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%27d%20like%20to%20start%20a%20monthly%20plan.%20Please%20tell%20me%20how%20it%20works."
+            target="_blank"
+            rel="noopener noreferrer"
+            >Start my monthly plan</a
+          >
+          <p class="plan-cta-note">
+            We'll ask which box you want and when your period usually starts.
+            That's the whole setup.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Boxes ────────────────────────────────────────────── -->
+      <section id="packages" class="reveal" aria-labelledby="packages-title">
+        <div class="section-head">
+          <p class="eyebrow">The boxes</p>
+          <h2 id="packages-title">Choose your comfort level</h2>
+          <p class="section-lead">
+            Every box works as a one-off order or as your monthly plan — same
+            box, same price.
+          </p>
+        </div>
+
+        <div class="package-grid stagger tilt-scene">
+          <article class="package-card tilt">
             <div class="package-top">
-              <p class="tier">Baby Girl</p>
-              <p class="price">NGN 25,000</p>
+              <h3 class="tier">Baby Girl</h3>
+              <p class="price"><span class="price-figure">₦25,000</span></p>
             </div>
             <p class="package-note">Starter care bundle.</p>
             <p class="item-count">14 items included</p>
+            <details class="package-details">
+              <summary>What's inside</summary>
+              <ul class="package-items">
+                <li>1 regular pack of Softcare pads</li>
+                <li>2 small packs of Softcare pads</li>
+                <li>1 pack of panty liners</li>
+                <li>1 pack of wet wipes</li>
+                <li>2 packs of pocket tissues</li>
+                <li>1 shaving stick</li>
+                <li>3 small chocolates</li>
+                <li>1 pack of sweet and sour candy</li>
+                <li>2 biscuits</li>
+                <li>315ml juice box</li>
+                <li>2 tea bags</li>
+                <li>2 face sheet masks</li>
+                <li>1 pack of cotton buds</li>
+                <li>1 customized handwritten card</li>
+              </ul>
+            </details>
+            <a
+              class="btn btn-primary btn-block"
+              href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Baby%20Girl%20box."
+              target="_blank"
+              rel="noopener noreferrer"
+              >Order Baby Girl</a
+            >
           </article>
 
-          <article class="package-card featured">
+          <article class="package-card featured tilt">
+            <p class="badge">Most popular</p>
             <div class="package-top">
-              <p class="tier">Princess</p>
-              <p class="price">NGN 30,000</p>
+              <h3 class="tier">Princess</h3>
+              <p class="price"><span class="price-figure">₦30,000</span></p>
             </div>
-            <p class="package-note">Balanced care + extra treats.</p>
+            <p class="package-note">Balanced care, plus extra treats.</p>
             <p class="item-count">16 items included</p>
+            <details class="package-details">
+              <summary>What's inside</summary>
+              <ul class="package-items">
+                <li>2 regular packs of Softcare pads</li>
+                <li>1 pack of panty liners</li>
+                <li>1 pack of wet wipes</li>
+                <li>2 packs of pocket tissues</li>
+                <li>1 shaving stick</li>
+                <li>2 small chocolates</li>
+                <li>1 chocolate bar</li>
+                <li>1 pack of sweet and sour candy</li>
+                <li>1 chocolate biscuit</li>
+                <li>500ml juice box</li>
+                <li>2 tea bags</li>
+                <li>1 scented tea candle</li>
+                <li>3 face sheet masks</li>
+                <li>1 lip mask or eye mask</li>
+                <li>1 pack of cotton buds</li>
+                <li>1 customized handwritten card</li>
+              </ul>
+            </details>
+            <a
+              class="btn btn-primary btn-block"
+              href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Princess%20box."
+              target="_blank"
+              rel="noopener noreferrer"
+              >Order Princess</a
+            >
           </article>
 
-          <article class="package-card featured">
+          <article class="package-card tilt">
             <div class="package-top">
-              <p class="tier">Queen</p>
-              <p class="price">NGN 35,000</p>
+              <h3 class="tier">Queen</h3>
+              <p class="price"><span class="price-figure">₦35,000</span></p>
             </div>
             <p class="package-note">Full premium comfort support.</p>
             <p class="item-count">21 items included</p>
+            <details class="package-details">
+              <summary>What's inside</summary>
+              <ul class="package-items">
+                <li>2 regular packs of Softcare pads</li>
+                <li>1 small pack of Softcare pads</li>
+                <li>1 pack of panty liners</li>
+                <li>1 pack of wet wipes</li>
+                <li>2 packs of pocket tissues</li>
+                <li>1 shaving stick</li>
+                <li>2 small chocolates</li>
+                <li>1 pack of sweet and sour candy</li>
+                <li>1 chocolate bar</li>
+                <li>1 chocolate biscuit</li>
+                <li>1 litre juice box</li>
+                <li>2 tea bags</li>
+                <li>1 scented tea candle</li>
+                <li>4 face sheet masks</li>
+                <li>1 lip mask</li>
+                <li>1 eye mask</li>
+                <li>1 foot mask</li>
+                <li>1 lip gloss</li>
+                <li>1 pack of cotton buds</li>
+                <li>1 water bottle</li>
+                <li>1 customized handwritten card</li>
+              </ul>
+            </details>
+            <a
+              class="btn btn-primary btn-block"
+              href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Queen%20box."
+              target="_blank"
+              rel="noopener noreferrer"
+              >Order Queen</a
+            >
           </article>
-        </div>
 
-        <div class="package-details">
-          <details>
-            <summary>Baby Girl package content</summary>
-            <ul class="package-items">
-              <li>1 regular pack of Softcare pads</li>
-              <li>2 small packs of Softcare pads</li>
-              <li>1 pack of panty liners</li>
-              <li>1 pack of wet wipes</li>
-              <li>2 packs of pocket tissues</li>
-              <li>1 shaving stick</li>
-              <li>3 small chocolates</li>
-              <li>1 pack of sweet and sour candy</li>
-              <li>2 biscuits</li>
-              <li>315ml juice box</li>
-              <li>2 tea bags</li>
-              <li>2 face sheetmasks</li>
-              <li>1 pack of cotton buds</li>
-              <li>1 customized handwritten card</li>
-            </ul>
-          </details>
-          <details open>
-            <summary>Princess package content</summary>
-            <ul class="package-items">
-              <li>2 regular packs of Softcare pads</li>
-              <li>1 pack of panty liners</li>
-              <li>1 pack of wet wipes</li>
-              <li>2 packs of pocket tissues</li>
-              <li>1 shaving stick</li>
-              <li>2 small chocolates</li>
-              <li>1 chocolate bar</li>
-              <li>1 pack of sweet and sour candy</li>
-              <li>1 chocolate biscuit</li>
-              <li>500ml juice box</li>
-              <li>2 tea bags</li>
-              <li>1 scented tea candle</li>
-              <li>3 face sheetmasks</li>
-              <li>1 lip mask or eye mask</li>
-              <li>1 pack of cotton buds</li>
-              <li>1 customized handwritten card</li>
-            </ul>
-          </details>
-          <details>
-            <summary>Queen package content</summary>
-            <ul class="package-items">
-              <li>2 regular packs of Softcare pads</li>
-              <li>1 small pack of Softcare pads</li>
-              <li>1 pack of panty liners</li>
-              <li>1 pack of wet wipes</li>
-              <li>2 packs of pocket tissues</li>
-              <li>1 shaving stick</li>
-              <li>2 small chocolates</li>
-              <li>1 pack of sweet and sour candy</li>
-              <li>1 chocolate bar</li>
-              <li>1 chocolate biscuit</li>
-              <li>1 litre juice box</li>
-              <li>2 tea bags</li>
-              <li>1 scented tea candle</li>
-              <li>4 face sheetmasks</li>
-              <li>1 lip mask</li>
-              <li>1 eye mask</li>
-              <li>1 foot mask</li>
-              <li>1 lip gloss</li>
-              <li>1 pack of cotton buds</li>
-              <li>1 water bottle</li>
-              <li>1 customized handwritten card</li>
-            </ul>
-          </details>
+          <article class="package-card custom-card tilt">
+            <p class="badge badge-custom">Build your own</p>
+
+            <div class="custom-main">
+              <h3 class="tier">Want a box that's just yours?</h3>
+              <p class="package-note">
+                Swap out anything you won't use, add more of what you love, or
+                start from scratch. Tell us what you want inside and we'll build
+                it around you.
+              </p>
+              <ul class="custom-tags">
+                <li>Swap any item</li>
+                <li>Add extras</li>
+                <li>Bigger or smaller</li>
+                <li>Sending it as a gift</li>
+              </ul>
+            </div>
+
+            <div class="custom-side">
+              <p class="price price-custom">Priced on contents</p>
+              <p class="custom-hint">
+                Your price depends on what goes in. We'll confirm it with you
+                before you pay anything.
+              </p>
+              <a
+                class="btn btn-primary btn-block"
+                href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%27d%20like%20to%20build%20a%20custom%20box.%20Here%27s%20what%20I%27d%20like%20inside%3A"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Build my box</a
+              >
+            </div>
+          </article>
         </div>
       </section>
 
-      <section id="order" class="order reveal">
+      <!-- ── Order steps ──────────────────────────────────────── -->
+      <section id="order" class="order reveal" aria-labelledby="order-title">
         <div class="section-head">
-          <p class="eyebrow">Order</p>
-          <h2>Order in 3 quick steps</h2>
+          <p class="eyebrow">Ordering</p>
+          <h2 id="order-title">Three steps, one chat</h2>
         </div>
-        <div class="order-steps">
-          <article>
-            <p class="step-num">1</p>
-            <h3>Pick your package</h3>
-            <p>Baby Girl, Princess, or Queen.</p>
-          </article>
-          <article>
-            <p class="step-num">2</p>
-            <h3>Send us a message</h3>
-            <p>Use WhatsApp and tell us your location.</p>
-          </article>
-          <article>
-            <p class="step-num">3</p>
-            <h3>Get it delivered</h3>
-            <p>Fast delivery across our coverage states.</p>
-          </article>
-        </div>
-        <div class="order-buttons">
-          <a
-            class="order-link"
-            href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Baby%20Girl%20Package."
-            target="_blank"
-            rel="noopener noreferrer"
-            >Order Baby Girl</a
-          >
-          <a
-            class="order-link"
-            href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Princess%20Package."
-            target="_blank"
-            rel="noopener noreferrer"
-            >Order Princess</a
-          >
-          <a
-            class="order-link"
-            href="https://wa.me/2348109118487?text=Hi%20Softgurl%2C%20I%20want%20to%20order%20the%20Queen%20Package."
-            target="_blank"
-            rel="noopener noreferrer"
-            >Order Queen</a
-          >
-        </div>
+        <ol class="order-steps stagger tilt-scene">
+          <li class="tilt">
+            <p class="step-num" aria-hidden="true">1</p>
+            <h3>Pick your box</h3>
+            <p>Baby Girl, Princess or Queen.</p>
+          </li>
+          <li class="tilt">
+            <p class="step-num" aria-hidden="true">2</p>
+            <h3>Message us</h3>
+            <p>
+              Send your location, and your usual dates if you're starting a
+              monthly plan.
+            </p>
+          </li>
+          <li class="tilt">
+            <p class="step-num" aria-hidden="true">3</p>
+            <h3>We deliver</h3>
+            <p>Ahead of your period, across our coverage states.</p>
+          </li>
+        </ol>
       </section>
 
-      <section id="coverage" class="coverage reveal">
+      <!-- ── Coverage ─────────────────────────────────────────── -->
+      <section id="coverage" class="coverage reveal" aria-labelledby="coverage-title">
         <div class="section-head">
           <p class="eyebrow">Delivery coverage</p>
-          <h2>South-East and South-South Nigeria</h2>
+          <h2 id="coverage-title">South-East and South-South Nigeria</h2>
         </div>
-        <div class="coverage-layout">
-          <article class="coverage-card">
+        <div class="coverage-layout stagger tilt-scene">
+          <article class="coverage-card tilt">
             <h3>Primary location</h3>
             <p>Port Harcourt, Rivers State</p>
             <p class="coverage-highlight">
               Free delivery within and around Port Harcourt.
             </p>
           </article>
-          <article class="coverage-card">
+          <article class="coverage-card tilt">
             <h3>States we cover</h3>
-            <div class="coverage-tags">
-              <span>Abia</span><span>Anambra</span><span>Ebonyi</span
-              ><span>Enugu</span><span>Imo</span><span>Akwa Ibom</span
-              ><span>Bayelsa</span><span>Cross River</span><span>Delta</span
-              ><span>Edo</span><span>Rivers</span>
-            </div>
+            <ul class="coverage-tags">
+              <li>Abia</li>
+              <li>Anambra</li>
+              <li>Ebonyi</li>
+              <li>Enugu</li>
+              <li>Imo</li>
+              <li>Akwa Ibom</li>
+              <li>Bayelsa</li>
+              <li>Cross River</li>
+              <li>Delta</li>
+              <li>Edo</li>
+              <li>Rivers</li>
+            </ul>
+            <p class="coverage-note">
+              Somewhere else? Message us — we'll tell you what we can do.
+            </p>
           </article>
         </div>
       </section>
 
-      <section id="contact" class="contact reveal">
+      <!-- ── Vision ───────────────────────────────────────────── -->
+      <section id="vision" class="vision reveal" aria-labelledby="vision-title">
+        <div class="section-head">
+          <p class="eyebrow">Why we're building this</p>
+          <h2 id="vision-title">Period care should be infrastructure</h2>
+        </div>
+        <div class="vision-copy">
+          <p>
+            Menstrual care is still sold as a series of one-off transactions.
+            Manufacturing was solved a long time ago — availability at the
+            moment of need was not. The result is millions of women managing a
+            predictable, recurring responsibility entirely on their own.
+          </p>
+          <p>
+            Softgurl moves that responsibility off her plate. We build period
+            care around a woman's life, instead of asking her to organise her
+            life around her period. The goal isn't a better pad — it's making
+            sure she stays confident and prepared, right through her cycle.
+          </p>
+          <p class="vision-note">
+            Press and partnership enquiries are welcome on WhatsApp.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Contact ──────────────────────────────────────────── -->
+      <section id="contact" class="contact reveal" aria-labelledby="contact-title">
         <div class="section-head">
           <p class="eyebrow">Contact</p>
-          <h2>Talk to us directly</h2>
+          <h2 id="contact-title">Talk to us directly</h2>
         </div>
-        <div class="contact-layout">
+        <div class="contact-layout stagger tilt-scene">
           <article class="contact-primary">
-            <h3>WhatsApp is the fastest way to order</h3>
+            <h3>WhatsApp is the fastest way to reach us</h3>
             <p>
-              For quick response, package confirmation, and delivery
-              arrangement, message us directly on WhatsApp.
+              For questions, plan setup, box confirmation and delivery
+              arrangements, message us directly. We answer there first.
             </p>
-            <div class="hero-actions">
+            <div class="btn-row">
               <a
                 class="btn btn-primary"
                 href="https://wa.me/2348109118487"
@@ -254,7 +623,7 @@
                 href="https://wa.me/c/2348109118487"
                 target="_blank"
                 rel="noopener noreferrer"
-                >View Catalog</a
+                >View catalog</a
               >
             </div>
           </article>
@@ -281,10 +650,73 @@
     </main>
 
     <footer class="site-footer">
-      <p>Softgurl Ltd</p>
-      <p>Port Harcourt, Rivers State, Nigeria</p>
+      <div class="footer-brand">
+        <img
+          src="assets/logo.png"
+          alt="Softgurl"
+          width="640"
+          height="253"
+          loading="lazy"
+          class="footer-logo"
+        />
+        <p>Period care, delivered before you need it.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#plan">Monthly plan</a>
+        <a href="#packages">Boxes</a>
+        <a href="#coverage">Delivery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-meta">
+        <p>Softgurl Ltd</p>
+        <p>Port Harcourt, Rivers State, Nigeria</p>
+      </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Softgurl",
+        "description": "Premium period-care boxes and a monthly period-care plan delivered across South-East and South-South Nigeria.",
+        "image": "https://softgurl.ng/assets/og-cover.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Port Harcourt",
+          "addressRegion": "Rivers State",
+          "addressCountry": "NG"
+        },
+        "areaServed": [
+          "Abia", "Anambra", "Ebonyi", "Enugu", "Imo", "Akwa Ibom",
+          "Bayelsa", "Cross River", "Delta", "Edo", "Rivers"
+        ],
+        "sameAs": [
+          "https://www.instagram.com/softgurlltd",
+          "https://www.tiktok.com/@softgurl"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "name": "Baby Girl box",
+            "price": "25000",
+            "priceCurrency": "NGN"
+          },
+          {
+            "@type": "Offer",
+            "name": "Princess box",
+            "price": "30000",
+            "priceCurrency": "NGN"
+          },
+          {
+            "@type": "Offer",
+            "name": "Queen box",
+            "price": "35000",
+            "priceCurrency": "NGN"
+          }
+        ]
+      }
+    </script>
+
+    <script src="script.js" defer></script>
   </body>
 </html>
